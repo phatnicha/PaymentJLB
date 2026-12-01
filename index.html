@@ -11,7 +11,7 @@
     <style>
         body {
             font-family: 'Prompt', sans-serif;
-            background: linear-gradient(135deg, #FFF6F9 0%, #FFF9CA 50%, #C7F5E4 100%);
+            background: linear-gradient(135deg, #FFF5F9 0%, #FFFDF0 35%, #F2FCF8 70%, #F2FAFF 100%);
             min-height: 100vh;
             color: #9D5B34;
         }
@@ -49,7 +49,7 @@
 
         /* การ์ดสไตล์แก้ว */
         .glass-card {
-            background: rgba(255, 255, 255, 0.88);
+            background: rgba(255, 255, 255, 0.9);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
             border: 1px solid rgba(255, 190, 218, 0.55);
@@ -66,6 +66,48 @@
         .virtual-card:active {
             transform: translateY(2px) scale(0.98);
         }
+
+        /* แผ่นเสียงหมุน */
+        @keyframes vinyl-spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .vinyl-playing {
+            animation: vinyl-spin 4s linear infinite;
+        }
+
+        /* ตกแต่งแถบเลื่อนเสียง */
+        input[type="range"].volume-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 5px;
+            background: #FFF9CA;
+            border-radius: 999px;
+            border: 1px solid rgba(157, 91, 52, 0.25);
+            outline: none;
+        }
+        input[type="range"].volume-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #FFBEDA;
+            border: 2px solid #9D5B34;
+            cursor: pointer;
+            transition: transform 0.15s ease;
+        }
+        input[type="range"].volume-slider::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+        }
+        input[type="range"].volume-slider::-moz-range-thumb {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #FFBEDA;
+            border: 2px solid #9D5B34;
+            cursor: pointer;
+        }
         
         ::-webkit-scrollbar {
             width: 0px;
@@ -79,9 +121,10 @@
                     colors: {
                         themePink: '#FFBEDA',
                         themeYellow: '#FFF9CA',
+                        themeOrange: '#FFD4B2',
                         themeGreen: '#C7F5E4',
-                        themeSky: '#FFF9CA',
-                        themeBlue: '#C7F5E4',
+                        themeSky: '#C9ECFF',
+                        themeBlue: '#C9ECFF',
                         brown: {
                             400: '#9D5B34',
                             500: '#9D5B34',
@@ -99,14 +142,44 @@
     <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
         <svg class="absolute top-[5%] left-[10%] w-8 h-8 text-themePink anim-float-1" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
         <svg class="absolute top-[15%] left-[2%] w-6 h-6 text-themeGreen anim-pulse" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
-        <svg class="absolute top-[8%] left-[25%] w-4 h-4 text-themeYellow anim-float-3" fill="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/></svg>
-        <svg class="absolute top-[10%] right-[8%] w-10 h-10 text-themePink anim-float-2" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
-        <svg class="absolute top-[2%] right-[20%] w-5 h-5 text-themeGreen anim-float-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
-        <svg class="absolute top-[40%] -left-2 w-12 h-12 text-themeYellow anim-pulse" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
-        <svg class="absolute top-[50%] right-[2%] w-6 h-6 text-themePink anim-float-1" fill="currentColor" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
-        <svg class="absolute bottom-[10%] left-[10%] w-8 h-8 text-themeGreen anim-float-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        <svg class="absolute top-[8%] left-[25%] w-4 h-4 text-themeSky anim-float-3" fill="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/></svg>
+        <svg class="absolute top-[10%] right-[8%] w-10 h-10 text-themeOrange anim-float-2" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        <svg class="absolute top-[2%] right-[20%] w-5 h-5 text-themeYellow anim-float-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
+        <svg class="absolute top-[40%] -left-2 w-12 h-12 text-themePink/60 anim-pulse" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        <svg class="absolute top-[50%] right-[2%] w-6 h-6 text-themeGreen anim-float-1" fill="currentColor" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+        <svg class="absolute bottom-[10%] left-[10%] w-8 h-8 text-themeSky anim-float-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
         <svg class="absolute bottom-[5%] right-[15%] w-7 h-7 text-themeYellow anim-float-2" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
-        <svg class="absolute bottom-[20%] right-[5%] w-4 h-4 text-themePink anim-pulse" fill="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/></svg>
+        <svg class="absolute bottom-[20%] right-[5%] w-4 h-4 text-themeOrange anim-pulse" fill="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/></svg>
+    </div>
+
+    <!-- แผ่นเสียงจิ๋วมุมขวาบน (กดแผ่นเสียงเพื่อเปิด/ปิดเพลง + แถบปรับเสียง) -->
+    <div class="fixed top-4 right-4 z-40 flex flex-col items-end gap-1.5">
+        <div class="flex items-center gap-2 bg-white/85 backdrop-blur-md p-1.5 rounded-full border border-[#FFBEDA] shadow-md">
+            <!-- แถบปรับเพิ่ม-ลดเสียง -->
+            <div id="volume-panel" class="hidden items-center gap-1 pl-2 pr-1">
+                <button type="button" onclick="adjustVolume(-0.1)" aria-label="ลดเสียง" class="w-5 h-5 rounded-full bg-[#C7F5E4]/85 hover:bg-[#C7F5E4] text-brown-600 font-bold text-xs flex items-center justify-center transition-colors">-</button>
+                <input type="range" id="volume-slider" class="volume-slider w-14" min="0" max="1" step="0.05" value="0.5" oninput="setVolume(this.value)" aria-label="ระดับเสียงเพลง">
+                <button type="button" onclick="adjustVolume(0.1)" aria-label="เพิ่มเสียง" class="w-5 h-5 rounded-full bg-[#C9ECFF]/85 hover:bg-[#C9ECFF] text-brown-600 font-bold text-xs flex items-center justify-center transition-colors">+</button>
+            </div>
+
+            <!-- ปุ่มแผ่นเสียงกลมๆ -->
+            <button type="button" id="music-btn" onclick="toggleMusic()" title="เปิด/ปิดเพลง" aria-label="เปิดหรือปิดเพลง" class="relative w-10 h-10 rounded-full flex items-center justify-center shadow-sm border-2 border-[#9D5B34] bg-[#4A3222] overflow-hidden transition-transform active:scale-95">
+                <div id="vinyl-disc" class="w-full h-full rounded-full relative flex items-center justify-center">
+                    <!-- ร่องแผ่นเสียง -->
+                    <span class="absolute inset-1 rounded-full border border-white/20"></span>
+                    <span class="absolute inset-2 rounded-full border border-white/15"></span>
+                    <!-- ฉลากตรงกลางแผ่นเสียงสีชมพูพาสเทล -->
+                    <span class="w-4 h-4 rounded-full bg-[#FFBEDA] border border-[#9D5B34] flex items-center justify-center">
+                        <span class="w-1.5 h-1.5 rounded-full bg-white"></span>
+                    </span>
+                </div>
+            </button>
+        </div>
+        <span id="music-status" class="text-[10px] font-semibold text-brown-600 bg-white/85 px-2.5 py-0.5 rounded-full border border-[#FFBEDA]/70 shadow-sm">
+            แตะแผ่นเสียง 🎵
+        </span>
+        <!-- เปลี่ยนชื่อไฟล์เพลงตรง src="song.mp3" ได้เลย -->
+        <audio id="bgm" src="song.mp3" loop preload="auto"></audio>
     </div>
 
     <!-- Toast Notification -->
@@ -139,7 +212,7 @@
             
             <svg class="absolute -top-4 -left-2 w-9 h-9 text-themePink anim-float-1 z-20 drop-shadow-sm" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
             <svg class="absolute top-[25%] -right-3 w-7 h-7 text-themeGreen anim-float-2 z-20 drop-shadow-sm" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
-            <svg class="absolute bottom-[40%] -left-3 w-5 h-5 text-themeYellow anim-spin z-20 drop-shadow-sm" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
+            <svg class="absolute bottom-[40%] -left-3 w-5 h-5 text-themeSky anim-spin z-20 drop-shadow-sm" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
 
             <!-- รูปภาพ -->
             <div class="relative p-2 rounded-[36px] z-10">
@@ -186,11 +259,11 @@
                     <div class="h-px bg-[#9D5B34]/20 flex-1"></div>
                 </div>
 
-                <!-- โซนบัญชีธนาคาร + กล่องเตือนต่างๆ (สลับสีไม่ซ้ำกันทีละบล็อก: เขียว -> ชมพู -> เหลือง -> เขียว -> ชมพู -> เหลือง) -->
+                <!-- โซนบัญชีธนาคาร + กล่องเตือนต่างๆ (สลับสี ชมพู -> เหลือง -> ส้ม -> เขียว -> ฟ้า -> ชมพู) -->
                 <div class="space-y-4">
                     
-                    <!-- 1. บัตรกสิกรไทย (สีเขียว #C7F5E4) -->
-                    <div class="virtual-card relative bg-[#C7F5E4] rounded-[24px] p-5 shadow-lg shadow-[#C7F5E4]/50 overflow-hidden cursor-pointer border border-white/80" onclick="copyText('0528473989', this, 'kbank', 'คัดลอกเลขบัญชีแล้ว')">
+                    <!-- 1. บัตรกสิกรไทย (สีชมพู #FFBEDA) -->
+                    <div class="virtual-card relative bg-[#FFBEDA] rounded-[24px] p-5 shadow-lg shadow-[#FFBEDA]/50 overflow-hidden cursor-pointer border border-white/80" onclick="copyText('0528473989', this, 'kbank', 'คัดลอกเลขบัญชีแล้ว')">
                         <svg class="absolute -right-6 -bottom-6 w-32 h-32 text-white opacity-35 transform -rotate-12 pointer-events-none" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
                         
                         <div class="relative z-10 flex flex-col gap-4">
@@ -210,16 +283,16 @@
                         </div>
                     </div>
 
-                    <!-- 2. บัตร TrueMoney (สีชมพู #FFBEDA) -->
-                    <div class="virtual-card relative bg-[#FFBEDA] rounded-[24px] p-5 shadow-lg shadow-[#FFBEDA]/50 overflow-hidden cursor-pointer border border-white/80" onclick="copyText('0967842214', this, 'true', 'คัดลอกเลขบัญชีแล้ว')">
-                        <svg class="absolute -left-6 -top-6 w-32 h-32 text-white opacity-35 transform rotate-12 pointer-events-none" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
+                    <!-- 2. บัตร TrueMoney (สีเหลือง #FFF9CA) -->
+                    <div class="virtual-card relative bg-[#FFF9CA] rounded-[24px] p-5 shadow-lg shadow-[#FFF9CA]/70 overflow-hidden cursor-pointer border border-[#9D5B34]/20" onclick="copyText('0967842214', this, 'true', 'คัดลอกเลขบัญชีแล้ว')">
+                        <svg class="absolute -left-6 -top-6 w-32 h-32 text-white opacity-60 transform rotate-12 pointer-events-none" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
 
                         <div class="relative z-10 flex flex-col gap-4">
                             <div class="flex justify-between items-center">
-                                <div class="bg-white/60 backdrop-blur-sm px-3 py-1.5 rounded-full border border-white/60">
+                                <div class="bg-white/80 backdrop-blur-sm px-3 py-1.5 rounded-full border border-[#9D5B34]/15">
                                     <span class="text-brown-600 font-bold text-sm tracking-wider">TrueMoney</span>
                                 </div>
-                                <button class="true-btn bg-white text-brown-600 text-[12px] font-bold px-4 py-2 rounded-full flex items-center gap-1.5 shadow-sm pointer-events-none">
+                                <button class="true-btn bg-white text-brown-600 text-[12px] font-bold px-4 py-2 rounded-full flex items-center gap-1.5 shadow-sm border border-[#9D5B34]/15 pointer-events-none">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
                                     คัดลอก
                                 </button>
@@ -231,8 +304,8 @@
                         </div>
                     </div>
 
-                    <!-- 3. กล่องคัดลอกข้อความโน๊ตสลิป (สีเหลือง #FFF9CA) -->
-                    <div class="relative bg-[#FFF9CA] rounded-[20px] p-3.5 border border-[#9D5B34]/20 shadow-sm flex items-center justify-between gap-3 cursor-pointer hover:brightness-95 transition-all" onclick="copyText('โอนให้จลบ line @582llrkz', this, 'note', 'คัดลอกข้อความโน๊ตสลิปแล้ว')">
+                    <!-- 3. กล่องคัดลอกข้อความโน๊ตสลิป (สีส้ม #FFD4B2) -->
+                    <div class="relative bg-[#FFD4B2]/75 rounded-[20px] p-3.5 border border-[#FFD4B2] shadow-sm flex items-center justify-between gap-3 cursor-pointer hover:bg-[#FFD4B2] transition-colors" onclick="copyText('โอนให้จลบ line @582llrkz', this, 'note', 'คัดลอกข้อความโน๊ตสลิปแล้ว')">
                         <div class="flex items-center gap-2.5">
                             <div class="bg-white p-2 rounded-xl text-brown-600 flex-shrink-0 shadow-sm border border-[#9D5B34]/15">
                                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-4 h-4">
@@ -251,8 +324,8 @@
                     </div>
 
                     <!-- 4. กล่องเตือน +5 บาท Wallet (สีเขียว #C7F5E4) -->
-                    <div class="relative bg-[#C7F5E4]/65 rounded-[20px] p-3.5 border-2 border-dashed border-[#9D5B34]/35 shadow-sm z-10 overflow-hidden transform transition-transform hover:scale-[1.02] mt-1">
-                        <svg class="absolute -right-3 -bottom-3 w-14 h-14 text-white/70 transform -rotate-12 pointer-events-none" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                    <div class="relative bg-[#C7F5E4]/75 rounded-[20px] p-3.5 border-2 border-dashed border-[#9D5B34]/35 shadow-sm z-10 overflow-hidden transform transition-transform hover:scale-[1.02] mt-1">
+                        <svg class="absolute -right-3 -bottom-3 w-14 h-14 text-white/75 transform -rotate-12 pointer-events-none" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
 
                         <div class="flex items-start gap-3 relative z-10">
                             <div class="bg-[#9D5B34] p-1.5 rounded-full shadow-md text-white flex-shrink-0 mt-1 animate-bounce">
@@ -271,8 +344,8 @@
                         </div>
                     </div>
 
-                    <!-- 5. กล่องเตือนโอนผิด (สีชมพู #FFBEDA) -->
-                    <div class="bg-[#FFBEDA]/45 border border-[#FFBEDA] rounded-2xl p-3 flex items-start gap-3 text-left shadow-sm">
+                    <!-- 5. กล่องเตือนโอนผิด (สีฟ้า #C9ECFF) -->
+                    <div class="bg-[#C9ECFF]/70 border border-[#C9ECFF] rounded-2xl p-3 flex items-start gap-3 text-left shadow-sm">
                         <div class="bg-white p-1.5 rounded-full shadow-sm text-brown-600 flex-shrink-0">
                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-4 h-4">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
@@ -287,15 +360,15 @@
                         </div>
                     </div>
 
-                    <!-- 6. กล่องเตือนแปะสลิป (สีเหลือง #FFF9CA) -->
-                    <div class="bg-[#FFF9CA]/90 border border-[#9D5B34]/20 rounded-2xl p-3 flex items-start gap-3 text-left shadow-sm">
+                    <!-- 6. กล่องเตือนแปะสลิป (สีชมพู #FFBEDA) -->
+                    <div class="bg-[#FFBEDA]/45 border border-[#FFBEDA]/80 rounded-2xl p-3 flex items-start gap-3 text-left shadow-sm">
                         <div class="bg-white p-1.5 rounded-full shadow-sm text-brown-600 flex-shrink-0">
                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-4 h-4">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
                             </svg>
                         </div>
                         <div class="text-[13px] leading-relaxed text-brown-600 font-medium">
-                            โอนแล้วรบกวน <span class="text-brown-600 font-bold bg-white/90 px-1.5 py-0.5 rounded">แปะสลิปทุกครั้ง</span> ด้วยน้า<br>
+                            โอนแล้วรบกวน <span class="text-brown-600 font-bold bg-white/85 px-1.5 py-0.5 rounded">แปะสลิปทุกครั้ง</span> ด้วยน้า<br>
                             <span class="text-brown-500 text-[12px] font-normal flex items-center gap-1 flex-wrap">
                                 ยกเลิกไม่คืนเงินทุกกรณีนะคะ
                                 <svg class="w-3.5 h-3.5 text-themePink" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
@@ -307,15 +380,15 @@
             </div>
         </div>
 
-        <!-- Footer Note (สลับสี ชมพู -> เขียว -> เหลือง) -->
+        <!-- Footer Note (สลับสี ชมพู -> เหลือง -> ส้ม) -->
         <div class="text-center flex flex-wrap items-center justify-center gap-2 text-[12px] text-brown-600 pt-1 relative z-10">
             <a href="https://www.instagram.com/jellybearhomie.sticker?evlk=MTgwNGlqeDZmbDMxeg==" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1.5 font-semibold text-brown-600 bg-[#FFBEDA]/80 px-4 py-2 rounded-full border border-white/80 shadow-sm hover:bg-[#FFBEDA] transition-colors">
                 Instagram
             </a>
-            <a href="https://lin.ee/U1qCVZX" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1.5 font-semibold text-brown-600 bg-[#C7F5E4]/85 px-4 py-2 rounded-full border border-white/80 shadow-sm hover:bg-[#C7F5E4] transition-colors">
+            <a href="https://lin.ee/U1qCVZX" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1.5 font-semibold text-brown-600 bg-[#FFF9CA] px-4 py-2 rounded-full border border-[#9D5B34]/20 shadow-sm hover:brightness-95 transition-all">
                 Line
             </a>
-            <a href="https://www.facebook.com/share/1F5QHY784R/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1.5 font-semibold text-brown-600 bg-[#FFF9CA] px-4 py-2 rounded-full border border-[#9D5B34]/20 shadow-sm hover:brightness-95 transition-all">
+            <a href="https://www.facebook.com/share/1F5QHY784R/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1.5 font-semibold text-brown-600 bg-[#FFD4B2]/85 px-4 py-2 rounded-full border border-white/80 shadow-sm hover:bg-[#FFD4B2] transition-colors">
                 Facebook
             </a>
         </div>
@@ -351,7 +424,7 @@
                 `;
                 
                 if (type === 'note') {
-                    buttonElement.classList.replace('bg-white', 'bg-[#FFF9CA]');
+                    buttonElement.classList.replace('bg-white', 'bg-[#FFD4B2]');
                 } else {
                     buttonElement.classList.replace('bg-white', 'bg-white/60');
                 }
@@ -359,7 +432,7 @@
                 setTimeout(() => {
                     buttonElement.innerHTML = originalHtml;
                     if (type === 'note') {
-                        buttonElement.classList.replace('bg-[#FFF9CA]', 'bg-white');
+                        buttonElement.classList.replace('bg-[#FFD4B2]', 'bg-white');
                     } else {
                         buttonElement.classList.replace('bg-white/60', 'bg-white');
                     }
@@ -384,6 +457,53 @@
                 toast.classList.remove('opacity-100', 'translate-y-0');
                 toast.classList.add('opacity-0', 'translate-y-4');
             }, 2500);
+        }
+
+        // ตั้งค่าระดับเสียงเริ่มต้น 50%
+        window.addEventListener('DOMContentLoaded', () => {
+            const audio = document.getElementById('bgm');
+            if (audio) audio.volume = 0.5;
+        });
+
+        function toggleMusic() {
+            const audio = document.getElementById('bgm');
+            const disc = document.getElementById('vinyl-disc');
+            const status = document.getElementById('music-status');
+            const volumePanel = document.getElementById('volume-panel');
+            if (!audio) return;
+
+            if (audio.paused) {
+                audio.play().then(() => {
+                    disc.classList.add('vinyl-playing');
+                    status.textContent = 'กำลังเล่น 🎶';
+                    volumePanel.classList.remove('hidden');
+                    volumePanel.classList.add('flex');
+                }).catch(() => {
+                    showToast('ไม่พบไฟล์เพลง หรือกดอีกครั้งเพื่อเล่น');
+                });
+            } else {
+                audio.pause();
+                disc.classList.remove('vinyl-playing');
+                status.textContent = 'ปิดเพลงอยู่';
+                volumePanel.classList.add('hidden');
+                volumePanel.classList.remove('flex');
+            }
+        }
+
+        function setVolume(val) {
+            const audio = document.getElementById('bgm');
+            if (audio) {
+                audio.volume = Math.min(1, Math.max(0, parseFloat(val)));
+            }
+        }
+
+        function adjustVolume(delta) {
+            const slider = document.getElementById('volume-slider');
+            if (!slider) return;
+            const next = Math.min(1, Math.max(0, parseFloat(slider.value) + delta));
+            slider.value = next.toFixed(2);
+            setVolume(next);
+            showToast(`ระดับเสียง ${Math.round(next * 100)}%`);
         }
     </script>
 </body>
