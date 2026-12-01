@@ -67,46 +67,18 @@
             transform: translateY(2px) scale(0.98);
         }
 
-        /* แผ่นเสียงหมุน */
+        /* แผ่นเสียงหมุนขยับได้ */
         @keyframes vinyl-spin {
             from { transform: rotate(0deg); }
             to { transform: rotate(360deg); }
         }
+        #vinyl-disc {
+            animation: vinyl-spin 3.5s linear infinite;
+            animation-play-state: paused;
+            will-change: transform;
+        }
         .vinyl-playing {
-            animation: vinyl-spin 4s linear infinite;
-        }
-
-        /* ตกแต่งแถบเลื่อนเสียง */
-        input[type="range"].volume-slider {
-            -webkit-appearance: none;
-            appearance: none;
-            height: 5px;
-            background: #FFF9CA;
-            border-radius: 999px;
-            border: 1px solid rgba(157, 91, 52, 0.25);
-            outline: none;
-        }
-        input[type="range"].volume-slider::-webkit-slider-thumb {
-            -webkit-appearance: none;
-            appearance: none;
-            width: 12px;
-            height: 12px;
-            border-radius: 50%;
-            background: #FFBEDA;
-            border: 2px solid #9D5B34;
-            cursor: pointer;
-            transition: transform 0.15s ease;
-        }
-        input[type="range"].volume-slider::-webkit-slider-thumb:hover {
-            transform: scale(1.15);
-        }
-        input[type="range"].volume-slider::-moz-range-thumb {
-            width: 12px;
-            height: 12px;
-            border-radius: 50%;
-            background: #FFBEDA;
-            border: 2px solid #9D5B34;
-            cursor: pointer;
+            animation-play-state: running !important;
         }
         
         ::-webkit-scrollbar {
@@ -152,33 +124,26 @@
         <svg class="absolute bottom-[20%] right-[5%] w-4 h-4 text-themeOrange anim-pulse" fill="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/></svg>
     </div>
 
-    <!-- แผ่นเสียงจิ๋วมุมขวาบน (กดแผ่นเสียงเพื่อเปิด/ปิดเพลง + แถบปรับเสียง) -->
+    <!-- แผ่นเสียงจิ๋วมุมขวาบน (กด 1 ครั้งเปิดเพลง / กดอีกครั้งปิดเพลง) -->
     <div class="fixed top-4 right-4 z-40 flex flex-col items-end gap-1.5">
-        <div class="flex items-center gap-2 bg-white/85 backdrop-blur-md p-1.5 rounded-full border border-[#FFBEDA] shadow-md">
-            <!-- แถบปรับเพิ่ม-ลดเสียง -->
-            <div id="volume-panel" class="hidden items-center gap-1 pl-2 pr-1">
-                <button type="button" onclick="adjustVolume(-0.1)" aria-label="ลดเสียง" class="w-5 h-5 rounded-full bg-[#C7F5E4]/85 hover:bg-[#C7F5E4] text-brown-600 font-bold text-xs flex items-center justify-center transition-colors">-</button>
-                <input type="range" id="volume-slider" class="volume-slider w-14" min="0" max="1" step="0.05" value="0.5" oninput="setVolume(this.value)" aria-label="ระดับเสียงเพลง">
-                <button type="button" onclick="adjustVolume(0.1)" aria-label="เพิ่มเสียง" class="w-5 h-5 rounded-full bg-[#C9ECFF]/85 hover:bg-[#C9ECFF] text-brown-600 font-bold text-xs flex items-center justify-center transition-colors">+</button>
-            </div>
-
-            <!-- ปุ่มแผ่นเสียงกลมๆ -->
-            <button type="button" id="music-btn" onclick="toggleMusic()" title="เปิด/ปิดเพลง" aria-label="เปิดหรือปิดเพลง" class="relative w-10 h-10 rounded-full flex items-center justify-center shadow-sm border-2 border-[#9D5B34] bg-[#4A3222] overflow-hidden transition-transform active:scale-95">
+        <div class="flex items-center bg-white/85 backdrop-blur-md p-1.5 rounded-full border border-[#FFBEDA] shadow-md">
+            <button type="button" id="music-btn" onclick="toggleMusic()" title="เปิด/ปิดเพลง" aria-label="เปิดหรือปิดเพลง" class="relative w-11 h-11 rounded-full flex items-center justify-center shadow-sm border-2 border-[#9D5B34] bg-[#4A3222] overflow-hidden transition-transform active:scale-95 cursor-pointer">
                 <div id="vinyl-disc" class="w-full h-full rounded-full relative flex items-center justify-center">
-                    <!-- ร่องแผ่นเสียง -->
+                    <!-- ร่องแผ่นเสียง + เส้นบ่งชี้การหมุน -->
                     <span class="absolute inset-1 rounded-full border border-white/20"></span>
-                    <span class="absolute inset-2 rounded-full border border-white/15"></span>
+                    <span class="absolute inset-2.5 rounded-full border border-dashed border-white/30"></span>
                     <!-- ฉลากตรงกลางแผ่นเสียงสีชมพูพาสเทล -->
-                    <span class="w-4 h-4 rounded-full bg-[#FFBEDA] border border-[#9D5B34] flex items-center justify-center">
+                    <span class="w-4 h-4 rounded-full bg-[#FFBEDA] border border-[#9D5B34] flex items-center justify-center relative">
                         <span class="w-1.5 h-1.5 rounded-full bg-white"></span>
+                        <span class="w-1 h-1 rounded-full bg-[#9D5B34] absolute top-0.5"></span>
                     </span>
                 </div>
             </button>
         </div>
         <span id="music-status" class="text-[10px] font-semibold text-brown-600 bg-white/85 px-2.5 py-0.5 rounded-full border border-[#FFBEDA]/70 shadow-sm">
-            แตะแผ่นเสียง 🎵
+            แตะเปิดเพลง 🎵
         </span>
-        <!-- เปลี่ยนชื่อไฟล์เพลงตรง src="song.mp3" ได้เลย -->
+        <!-- เปลี่ยนชื่อไฟล์เพลงตรง src="..." ได้เลย -->
         <audio id="bgm" src="ILLIT_-_NOT_CUTE_ANYMORE_Sped_up_(SkySound.cc).mp3" loop preload="auto"></audio>
     </div>
 
@@ -271,7 +236,7 @@
                                 <div class="bg-white/60 backdrop-blur-sm px-3 py-1.5 rounded-full border border-white/60">
                                     <span class="text-brown-600 font-bold text-sm tracking-wider">KBank</span>
                                 </div>
-                                <button class="kbank-btn bg-white text-brown-600 text-[12px] font-bold px-4 py-2 rounded-full flex items-center gap-1.5 shadow-sm pointer-events-none">
+                                <button type="button" class="kbank-btn bg-white text-brown-600 text-[12px] font-bold px-4 py-2 rounded-full flex items-center gap-1.5 shadow-sm pointer-events-none">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
                                     คัดลอก
                                 </button>
@@ -292,7 +257,7 @@
                                 <div class="bg-white/80 backdrop-blur-sm px-3 py-1.5 rounded-full border border-[#9D5B34]/15">
                                     <span class="text-brown-600 font-bold text-sm tracking-wider">TrueMoney</span>
                                 </div>
-                                <button class="true-btn bg-white text-brown-600 text-[12px] font-bold px-4 py-2 rounded-full flex items-center gap-1.5 shadow-sm border border-[#9D5B34]/15 pointer-events-none">
+                                <button type="button" class="true-btn bg-white text-brown-600 text-[12px] font-bold px-4 py-2 rounded-full flex items-center gap-1.5 shadow-sm border border-[#9D5B34]/15 pointer-events-none">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
                                     คัดลอก
                                 </button>
@@ -317,7 +282,7 @@
                                 <div class="text-[12px] font-bold text-brown-600">โอนให้จลบ line @582llrkz</div>
                             </div>
                         </div>
-                        <button class="note-btn bg-white text-brown-600 hover:bg-white/80 text-[11px] font-bold px-3 py-1.5 rounded-full flex items-center gap-1 shrink-0 border border-[#9D5B34]/20 transition-colors pointer-events-none shadow-sm">
+                        <button type="button" class="note-btn bg-white text-brown-600 hover:bg-white/80 text-[11px] font-bold px-3 py-1.5 rounded-full flex items-center gap-1 shrink-0 border border-[#9D5B34]/20 transition-colors pointer-events-none shadow-sm">
                             <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
                             คัดลอก
                         </button>
@@ -396,6 +361,59 @@
     </div>
 
     <script>
+        const bgm = document.getElementById('bgm');
+        const vinylDisc = document.getElementById('vinyl-disc');
+        const musicStatus = document.getElementById('music-status');
+
+        function setVinylState(isPlaying) {
+            if (isPlaying) {
+                vinylDisc.classList.add('vinyl-playing');
+                musicStatus.textContent = 'กำลังเล่นเพลง 🎶';
+            } else {
+                vinylDisc.classList.remove('vinyl-playing');
+                musicStatus.textContent = 'แตะเปิดเพลง 🎵';
+            }
+        }
+
+        function toggleMusic() {
+            if (bgm.paused) {
+                const playPromise = bgm.play();
+                if (playPromise !== undefined) {
+                    playPromise.then(() => {
+                        setVinylState(true);
+                    }).catch(() => {
+                        showToast('ไม่พบไฟล์เพลงหรือเบราว์เซอร์บล็อกเสียง');
+                        setVinylState(false);
+                    });
+                } else {
+                    setVinylState(true);
+                }
+            } else {
+                bgm.pause();
+                setVinylState(false);
+            }
+        }
+
+        bgm.addEventListener('play', () => setVinylState(true));
+        bgm.addEventListener('pause', () => setVinylState(false));
+        bgm.addEventListener('ended', () => setVinylState(false));
+
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastText = document.getElementById('toast-text');
+            toastText.textContent = message;
+
+            toast.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+            }, 2200);
+        }
+
         function copyText(text, containerElement, type, toastMessage) {
             const textArea = document.createElement("textarea");
             textArea.value = text;
@@ -408,7 +426,6 @@
 
             try {
                 document.execCommand('copy');
-                
                 showToast(toastMessage || 'คัดลอกสำเร็จ');
 
                 let buttonSelector = '.kbank-btn';
@@ -416,94 +433,18 @@
                 if (type === 'note') buttonSelector = '.note-btn';
 
                 const buttonElement = containerElement.querySelector(buttonSelector);
-                const originalHtml = buttonElement.innerHTML;
-                
-                buttonElement.innerHTML = `
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-3.5 h-3.5"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
-                    สำเร็จ
-                `;
-                
-                if (type === 'note') {
-                    buttonElement.classList.replace('bg-white', 'bg-[#FFD4B2]');
-                } else {
-                    buttonElement.classList.replace('bg-white', 'bg-white/60');
+                if (buttonElement) {
+                    const originalHtml = buttonElement.innerHTML;
+                    buttonElement.innerHTML = 'คัดลอกแล้ว ✓';
+                    setTimeout(() => {
+                        buttonElement.innerHTML = originalHtml;
+                    }, 1500);
                 }
-                
-                setTimeout(() => {
-                    buttonElement.innerHTML = originalHtml;
-                    if (type === 'note') {
-                        buttonElement.classList.replace('bg-[#FFD4B2]', 'bg-white');
-                    } else {
-                        buttonElement.classList.replace('bg-white/60', 'bg-white');
-                    }
-                }, 2000);
-
             } catch (err) {
-                console.error('ไม่สามารถคัดลอกได้:', err);
+                showToast('คัดลอกไม่สำเร็จ');
+            } finally {
+                document.body.removeChild(textArea);
             }
-
-            document.body.removeChild(textArea);
-        }
-
-        function showToast(message) {
-            const toast = document.getElementById('toast');
-            const toastText = document.getElementById('toast-text');
-            if (message) toastText.innerText = message;
-            
-            toast.classList.remove('opacity-0', 'translate-y-4');
-            toast.classList.add('opacity-100', 'translate-y-0');
-            
-            setTimeout(() => {
-                toast.classList.remove('opacity-100', 'translate-y-0');
-                toast.classList.add('opacity-0', 'translate-y-4');
-            }, 2500);
-        }
-
-        // ตั้งค่าระดับเสียงเริ่มต้น 50%
-        window.addEventListener('DOMContentLoaded', () => {
-            const audio = document.getElementById('bgm');
-            if (audio) audio.volume = 0.5;
-        });
-
-        function toggleMusic() {
-            const audio = document.getElementById('bgm');
-            const disc = document.getElementById('vinyl-disc');
-            const status = document.getElementById('music-status');
-            const volumePanel = document.getElementById('volume-panel');
-            if (!audio) return;
-
-            if (audio.paused) {
-                audio.play().then(() => {
-                    disc.classList.add('vinyl-playing');
-                    status.textContent = 'กำลังเล่น 🎶';
-                    volumePanel.classList.remove('hidden');
-                    volumePanel.classList.add('flex');
-                }).catch(() => {
-                    showToast('ไม่พบไฟล์เพลง หรือกดอีกครั้งเพื่อเล่น');
-                });
-            } else {
-                audio.pause();
-                disc.classList.remove('vinyl-playing');
-                status.textContent = 'ปิดเพลงอยู่';
-                volumePanel.classList.add('hidden');
-                volumePanel.classList.remove('flex');
-            }
-        }
-
-        function setVolume(val) {
-            const audio = document.getElementById('bgm');
-            if (audio) {
-                audio.volume = Math.min(1, Math.max(0, parseFloat(val)));
-            }
-        }
-
-        function adjustVolume(delta) {
-            const slider = document.getElementById('volume-slider');
-            if (!slider) return;
-            const next = Math.min(1, Math.max(0, parseFloat(slider.value) + delta));
-            slider.value = next.toFixed(2);
-            setVolume(next);
-            showToast(`ระดับเสียง ${Math.round(next * 100)}%`);
         }
     </script>
 </body>
